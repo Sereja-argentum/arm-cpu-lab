@@ -22,17 +22,13 @@ void add_neon(const float* a, const float* b, float* result) {
 
 template <typename F>
 double bench(F f, float* a, float* b, float* r, long iters) {
-    volatile float sink = 0;
-    float acc = 0;
+    using Fn = void (*)(const float*, const float*, float*);
+    Fn volatile fp = f;
     auto t0 = std::chrono::steady_clock::now();
     for (long i = 0; i < iters; ++i) {
-        f(a, b, r);
-        __asm__ volatile ("" ::: "memory");
-        acc += r[0] + r[3];
+        fp(a, b, r);
     }
     auto t1 = std::chrono::steady_clock::now();
-    sink = acc;
-    (void)sink;
     return std::chrono::duration<double>(t1 - t0).count();
 }
 

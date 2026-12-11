@@ -19,7 +19,7 @@ void consumer() {
 }
 
 int main() {
-    for (int i = 0; i < 200000; ++i) {
+    for (int i = 0; i < 1000000; ++i) {
         node.store(nullptr, std::memory_order_relaxed);
         std::thread t1(producer), t2(consumer);
         t1.join(); t2.join();

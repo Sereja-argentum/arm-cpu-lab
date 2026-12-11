@@ -26,8 +26,8 @@ double bench(F f, float* a, float* b, float* r, long iters) {
     float acc = 0;
     auto t0 = std::chrono::steady_clock::now();
     for (long i = 0; i < iters; ++i) {
-        a[0] = (float)(i & 7);
         f(a, b, r);
+        __asm__ volatile ("" ::: "memory");
         acc += r[0] + r[3];
     }
     auto t1 = std::chrono::steady_clock::now();

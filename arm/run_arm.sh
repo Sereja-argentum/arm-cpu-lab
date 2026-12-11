@@ -36,6 +36,8 @@ g++ -O0 -Wall -Wextra -o p1_O0 p1_implicit.cpp
 g++ -O2 -Wall -Wextra -o p1_O2 p1_implicit.cpp
 run "p1 -O0" ./p1_O0
 run "p1 -O2" ./p1_O2
+g++ -O2 -Wall -Wextra -o p1_fixed p1_fixed.cpp
+run "p1 fixed" ./p1_fixed
 
 echo "=== part 2 char ==="
 g++ -O2 -Wall -Wextra -o p2_char p2_char.cpp
@@ -70,6 +72,8 @@ echo
 echo "=== advanced 1.1 race ==="
 g++ -O3 -pthread -o adv1_race adv1_race.cpp
 run "adv1 race" ./adv1_race
+g++ -O3 -pthread -o adv1_race_fixed adv1_race_fixed.cpp
+run "adv1 race fixed" ./adv1_race_fixed
 
 echo "=== advanced 1.2 fences ==="
 g++ -O2 -pthread -o adv1_fence adv1_fence.cpp

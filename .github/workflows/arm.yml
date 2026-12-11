@@ -1,0 +1,28 @@
+name: arm-lab
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Show system
+        run: |
+          uname -a
+          lscpu | sed -n '1,20p'
+          g++ --version | head -1
+      - name: Build and run
+        working-directory: arm
+        run: bash run_arm.sh
+      - name: Upload results
+        uses: actions/upload-artifact@v4
+        with:
+          name: arm-results
+          path: arm/results/arm_results.txt
